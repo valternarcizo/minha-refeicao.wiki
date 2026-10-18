@@ -1,15 +1,15 @@
 # Cenário 2 - Selecionar Plano
 
 **Caso de uso:** Assinar Plano de Refeições  
-**Telas do protótipo:** Tela 3 – Seleção do Plano
+**Telas do protótipo:** Tela 3 - Seleção do Plano
 
 ## 1. Estímulos do ator (Assinante)
 
-- `selecionarPlano(plano)` – o assinante escolhe Semanal, Quinzenal ou Mensal.
+- `selecionarPlano(plano)`: o assinante escolhe o plano Semanal, Quinzenal ou Mensal.
 
 ## 2. Diagrama de Sequência
 
-O controlador recupera o `Plano` na `ColecaoPlanos` e cria a `Assinatura` (classe associativa entre Assinante e Plano). A assinatura define o dia de entrega a partir da frequência do plano. Em seguida o controlador lista as preferências alimentares para a Tela 4.
+O controlador busca o `Plano` escolhido na `ColecaoPlanos` e cria a `Assinatura`, que liga o assinante ao plano (é a classe associativa do modelo de domínio). A própria assinatura define o dia de entrega a partir da frequência do plano. Por fim, o controlador busca as preferências alimentares para a Tela 4.
 
 ```mermaid
 sequenceDiagram
@@ -25,7 +25,7 @@ sequenceDiagram
     A->>T: selecionarPlano("Mensal - 20 refeições")
     T->>+C: selecionarPlano(planoId: int): void
     C->>CP: buscarPorId(planoId: int): Plano
-    C->>S: «create» Assinatura(assinante: Assinante, plano: Plano)
+    C->>S: «cria» Assinatura(assinante: Assinante, plano: Plano)
     S->>P: getFrequenciaEntrega(): String
     S->>S: definirDiaSemanaEntrega(frequencia: String): void
     C->>CPA: listarTodas(): PreferenciaAlimentar[]
@@ -39,27 +39,27 @@ sequenceDiagram
 classDiagram
     direction LR
     class TelaPlanos {
-        <<boundary>>
+        <<fronteira>>
         +selecionarPlano(plano: String) void
     }
     class ControladorAssinatura {
-        <<control>>
+        <<controle>>
         -assinanteAtual: Assinante
         -assinaturaAtual: Assinatura
         +selecionarPlano(planoId: int) void
     }
     class ColecaoPlanos {
-        <<collection>>
+        <<coleção>>
         -planos: Plano[]
         +buscarPorId(planoId: int) Plano
     }
     class ColecaoPreferencias {
-        <<collection>>
+        <<coleção>>
         -preferencias: PreferenciaAlimentar[]
         +listarTodas() PreferenciaAlimentar[]
     }
     class Plano {
-        <<entity>>
+        <<entidade>>
         -nome: String
         -quantidadeRefeicoes: Integer
         -frequenciaEntrega: String
@@ -67,7 +67,7 @@ classDiagram
         +getFrequenciaEntrega() String
     }
     class Assinatura {
-        <<entity>>
+        <<entidade>>
         -diaSemanaEntrega: String
         -dataPrimeiraEntrega: Date
         -renovacaoAutomatica: Boolean
@@ -76,12 +76,12 @@ classDiagram
         -definirDiaSemanaEntrega(frequencia: String) void
     }
     class Assinante {
-        <<entity>>
+        <<entidade>>
         -celular: String
         -dataAceiteTermos: Date
     }
     class PreferenciaAlimentar {
-        <<entity>>
+        <<entidade>>
         -nome: String
         -descricao: String
     }
@@ -97,7 +97,7 @@ classDiagram
     TelaPlanos ..> PreferenciaAlimentar : exibe
 ```
 
-## 4. Mapeamento dos métodos (diagrama de sequência → classe)
+## 4. Métodos identificados no diagrama de sequência
 
 | Classe | Métodos |
 |---|---|
@@ -109,4 +109,4 @@ classDiagram
 | Assinatura | `+Assinatura(assinante: Assinante, plano: Plano)`<br>`-definirDiaSemanaEntrega(frequencia: String) void` |
 
 ---
-⬅️ [[Cenário 1 - Identificar Assinante]] · [[Início|Home]] · [[Cenário 3 - Informar Preferências Alimentares]] ➡️
+Anterior: [Cenário 1 - Identificar Assinante](Cen%C3%A1rio-1-%E2%80%90-Identificar-Assinante) | [Início](Home) | Próximo: [Cenário 3 - Informar Preferências Alimentares](Cen%C3%A1rio-3-%E2%80%90-Informar-Prefer%C3%AAncias-Alimentares)
