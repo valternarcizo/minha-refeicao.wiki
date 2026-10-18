@@ -1,16 +1,16 @@
 # Cenário 1 - Identificar Assinante
 
 **Caso de uso:** Assinar Plano de Refeições  
-**Telas do protótipo:** Telas 1 e 2 – Identificação do Assinante e Validação do Código
+**Telas do protótipo:** Telas 1 e 2 - Identificação do Assinante e Validação do Código
 
 ## 1. Estímulos do ator (Assinante)
 
-- `informarCelular(celular)` – o assinante informa o número de celular e solicita o código.
-- `informarCodigo(codigo)` – o assinante digita o código recebido por SMS e confirma.
+- `informarCelular(celular)`: o assinante informa o número de celular e pede o envio do código.
+- `informarCodigo(codigo)`: o assinante digita o código recebido por SMS e confirma.
 
 ## 2. Diagrama de Sequência
 
-O controlador busca o assinante pelo celular (cria um novo, se não existir), registra o aceite dos termos, o próprio `Assinante` gera o `CodigoConfirmacao` (Criador) e o `ServicoSMS` envia o código. Na validação, o `Assinante` delega a verificação ao seu código e, se válido, o controlador obtém os planos ativos da `ColecaoPlanos` para exibir a Tela 3.
+O controlador procura o assinante pelo celular e, se ele ainda não existir, cria um novo e o guarda na coleção. Depois registra o aceite dos termos, pede ao `Assinante` que gere o `CodigoConfirmacao` e usa o `ServicoSMS` para enviar o código. Na validação, o `Assinante` repassa a verificação para o seu código; se o código estiver correto, o controlador busca os planos ativos na `ColecaoPlanos` para montar a Tela 3.
 
 ```mermaid
 sequenceDiagram
@@ -28,12 +28,12 @@ sequenceDiagram
     T->>+C: identificarAssinante(celular: String): void
     C->>CA: buscarPorCelular(celular: String): Assinante
     alt assinante não cadastrado
-        C->>Ass: «create» Assinante(celular: String)
+        C->>Ass: «cria» Assinante(celular: String)
         C->>CA: adicionar(a: Assinante): void
     end
     C->>Ass: registrarAceiteTermos(data: Date): void
     C->>Ass: gerarCodigoConfirmacao(): CodigoConfirmacao
-    Ass->>Cod: «create» CodigoConfirmacao()
+    Ass->>Cod: «cria» CodigoConfirmacao()
     C->>SMS: enviarCodigo(celular: String, codigo: String): boolean
     C-->>-T: código enviado
     T-->>A: exibe Tela 2 - Verifique seu celular
@@ -60,33 +60,33 @@ sequenceDiagram
 classDiagram
     direction LR
     class TelaIdentificacao {
-        <<boundary>>
+        <<fronteira>>
         +informarCelular(celular: String) void
         +informarCodigo(codigo: String) void
     }
     class ControladorAssinatura {
-        <<control>>
+        <<controle>>
         -assinanteAtual: Assinante
         +identificarAssinante(celular: String) void
         +validarCodigo(codigo: String) boolean
     }
     class ColecaoAssinantes {
-        <<collection>>
+        <<coleção>>
         -assinantes: Assinante[]
         +buscarPorCelular(celular: String) Assinante
         +adicionar(a: Assinante) void
     }
     class ServicoSMS {
-        <<service>>
+        <<serviço>>
         +enviarCodigo(celular: String, codigo: String) boolean
     }
     class ColecaoPlanos {
-        <<collection>>
+        <<coleção>>
         -planos: Plano[]
         +listarPlanosAtivos() Plano[]
     }
     class Assinante {
-        <<entity>>
+        <<entidade>>
         -celular: String
         -dataAceiteTermos: Date
         +Assinante(celular: String)
@@ -95,7 +95,7 @@ classDiagram
         +validarCodigo(codigo: String) boolean
     }
     class CodigoConfirmacao {
-        <<entity>>
+        <<entidade>>
         -codigo: String
         -dataEnvio: DateTime
         -confirmado: Boolean
@@ -105,7 +105,7 @@ classDiagram
         -registrarTentativa() void
     }
     class Plano {
-        <<entity>>
+        <<entidade>>
         -nome: String
         -quantidadeRefeicoes: Integer
         -frequenciaEntrega: String
@@ -122,7 +122,7 @@ classDiagram
     TelaIdentificacao ..> Plano : exibe
 ```
 
-## 4. Mapeamento dos métodos (diagrama de sequência → classe)
+## 4. Métodos identificados no diagrama de sequência
 
 | Classe | Métodos |
 |---|---|
@@ -135,4 +135,4 @@ classDiagram
 | CodigoConfirmacao | `+CodigoConfirmacao()`<br>`+verificar(codigo: String) boolean`<br>`-registrarTentativa() void` |
 
 ---
-[[Início|Home]] · [[Cenário 2 - Selecionar Plano]] ➡️
+[Início](Home) | Próximo: [Cenário 2 - Selecionar Plano](Cen%C3%A1rio-2-%E2%80%90-Selecionar-Plano)
