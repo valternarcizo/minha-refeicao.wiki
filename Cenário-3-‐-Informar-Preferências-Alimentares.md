@@ -1,16 +1,16 @@
 # Cenário 3 - Informar Preferências Alimentares
 
 **Caso de uso:** Assinar Plano de Refeições  
-**Telas do protótipo:** Tela 4 – Preferências Alimentares
+**Telas do protótipo:** Tela 4 - Preferências Alimentares
 
 ## 1. Estímulos do ator (Assinante)
 
-- `marcarPreferencias(preferencias)` – o assinante marca Tradicional, Vegetariana e/ou Sem lactose.
-- `continuar()` – o assinante confirma as preferências.
+- `marcarPreferencias(preferencias)`: o assinante marca Tradicional, Vegetariana e/ou Sem lactose.
+- `continuar()`: o assinante confirma as preferências.
 
 ## 2. Diagrama de Sequência
 
-Cada preferência é buscada na `ColecaoPreferencias` e associada ao `Assinante`. A `Assinatura` gera o `Pedido` (Criador). O controlador obtém o `Cardapio` vigente, que filtra os pratos principais compatíveis com as preferências (`PratoPrincipal.atende`).
+Cada preferência marcada é buscada na `ColecaoPreferencias` e adicionada ao `Assinante`. Em seguida a `Assinatura` cria o `Pedido`. O controlador pega o `Cardapio` vigente, que devolve apenas os pratos principais que atendem às preferências do assinante.
 
 ```mermaid
 sequenceDiagram
@@ -34,7 +34,7 @@ sequenceDiagram
         C->>Ass: adicionarPreferencia(pref: PreferenciaAlimentar): void
     end
     C->>S: gerarPedido(): Pedido
-    S->>Ped: «create» Pedido(assinatura: Assinatura)
+    S->>Ped: «cria» Pedido(assinatura: Assinatura)
     C->>CC: obterCardapioVigente(): Cardapio
     C->>Car: listarPratos(prefs: PreferenciaAlimentar[]): PratoPrincipal[]
     loop para cada prato do cardápio
@@ -50,12 +50,12 @@ sequenceDiagram
 classDiagram
     direction LR
     class TelaPreferencias {
-        <<boundary>>
+        <<fronteira>>
         +marcarPreferencias(preferencias: String[]) void
         +continuar() void
     }
     class ControladorAssinatura {
-        <<control>>
+        <<controle>>
         -assinanteAtual: Assinante
         -assinaturaAtual: Assinatura
         -pedidoAtual: Pedido
@@ -63,46 +63,46 @@ classDiagram
         +registrarPreferencias(idsPreferencias: int[]) void
     }
     class ColecaoPreferencias {
-        <<collection>>
+        <<coleção>>
         -preferencias: PreferenciaAlimentar[]
         +buscarPorId(id: int) PreferenciaAlimentar
     }
     class ColecaoCardapios {
-        <<collection>>
+        <<coleção>>
         -cardapios: Cardapio[]
         +obterCardapioVigente() Cardapio
     }
     class Assinante {
-        <<entity>>
+        <<entidade>>
         -celular: String
         -dataAceiteTermos: Date
         +adicionarPreferencia(pref: PreferenciaAlimentar) void
     }
     class PreferenciaAlimentar {
-        <<entity>>
+        <<entidade>>
         -nome: String
         -descricao: String
     }
     class Assinatura {
-        <<entity>>
+        <<entidade>>
         -diaSemanaEntrega: String
         -status: String
         +gerarPedido() Pedido
     }
     class Pedido {
-        <<entity>>
+        <<entidade>>
         -valorTotal: Decimal
         -dataPedido: DateTime
         -status: String
         +Pedido(assinatura: Assinatura)
     }
     class Cardapio {
-        <<entity>>
+        <<entidade>>
         -nome: String
         +listarPratos(prefs: PreferenciaAlimentar[]) PratoPrincipal[]
     }
     class PratoPrincipal {
-        <<entity>>
+        <<entidade>>
         -nome: String
         -foto: String
         +atende(prefs: PreferenciaAlimentar[]) boolean
@@ -123,7 +123,7 @@ classDiagram
     TelaPreferencias ..> PratoPrincipal : exibe
 ```
 
-## 4. Mapeamento dos métodos (diagrama de sequência → classe)
+## 4. Métodos identificados no diagrama de sequência
 
 | Classe | Métodos |
 |---|---|
@@ -138,4 +138,4 @@ classDiagram
 | PratoPrincipal | `+atende(prefs: PreferenciaAlimentar[]) boolean` |
 
 ---
-⬅️ [[Cenário 2 - Selecionar Plano]] · [[Início|Home]] · [[Cenário 4 - Montar Refeições e Revisar Pedido]] ➡️
+Anterior: [Cenário 2 - Selecionar Plano](Cen%C3%A1rio-2-%E2%80%90-Selecionar-Plano) | [Início](Home) | Próximo: [Cenário 4 - Montar Refeições e Revisar Pedido](Cen%C3%A1rio-4-%E2%80%90-Montar-Refei%C3%A7%C3%B5es-e-Revisar-Pedido)
