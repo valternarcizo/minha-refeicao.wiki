@@ -12,142 +12,87 @@ O modelo apresenta as classes identificadas a partir da análise do cenário, se
 
 Por se tratar de um modelo de domínio, foram representados os elementos relacionados ao contexto do negócio, sem a inclusão de métodos ou detalhes específicos da implementação em Java.
 
+> **Versão revisada:** este diagrama foi atualizado a partir do feedback da professora na correção da Entrega 2. As mudanças estão resumidas na seção 8.
+
 ---
 
 ## 2. Diagrama de Classes de Domínio
 
+![Diagrama de Classes de Domínio - versão revisada](https://raw.githubusercontent.com/valternarcizo/Minha-Refeicao-N2/main/docs/DiagramaDominio-v2.png)
 
-<img width="1337" height="1176" alt="e9b517b4-d115-4248-96f0-e4908048b040" src="https://github.com/user-attachments/assets/62ba486f-897c-47fc-9c37-38a3b65c2916" />
-
-
+Arquivo-fonte do diagrama: [DiagramaDominio-v2.puml](https://github.com/valternarcizo/Minha-Refeicao-N2/blob/main/docs/DiagramaDominio-v2.puml)
 
 ---
 
 ## 3. Classes identificadas
 
-A partir da análise do cenário de uso, foram identificadas as seguintes classes de domínio:
+* **Assinante:** usuário responsável pela contratação do plano de refeições.
+* **CodigoConfirmacao:** código enviado por SMS para validar o número de celular informado pelo assinante.
+* **Plano:** modalidade de assinatura, com a quantidade de refeições, a frequência de entrega e o valor.
+* **Assinatura:** contratação de um plano por um assinante (classe associativa).
+* **PreferenciaAlimentar:** preferências informadas pelo assinante, como tradicional, vegetariana ou sem lactose.
+* **Cardapio:** conjunto de itens disponíveis para seleção.
+* **ItemCardapio:** classe abstrata que generaliza os alimentos oferecidos no cardápio.
+* **PratoPrincipal, Acompanhamento e Sobremesa:** especializações de ItemCardapio.
+* **Pedido:** composição de refeições escolhida pelo assinante.
+* **ItemPedido:** cada alimento escolhido no pedido, com a sua quantidade.
+* **EnderecoEntrega:** local definido para a entrega das refeições.
+* **Pagamento:** uma tentativa de pagamento da assinatura.
+* **CartaoCredito:** dados do cartão utilizados no pagamento.
+* **OperadoraCartao:** operadora de cartão de crédito, responsável por autorizar o pagamento.
+* **Protocolo:** comprovante gerado após a confirmação da assinatura.
 
-* **Assinante:** representa o usuário responsável pela contratação do plano de refeições.
-* **CodigoConfirmacao:** representa o código enviado por SMS para validar o número de celular informado pelo assinante.
-* **Plano:** representa uma modalidade de assinatura, contendo a quantidade de refeições, a frequência de entrega e o valor.
-* **Assinatura:** representa a contratação de um plano por um assinante.
-* **PreferenciaAlimentar:** representa as preferências informadas pelo assinante, como tradicional, vegetariana ou sem lactose.
-* **Cardapio:** representa o conjunto de refeições disponíveis para seleção.
-* **PratoPrincipal:** representa os pratos principais disponibilizados no cardápio.
-* **Acompanhamento:** representa os acompanhamentos disponíveis para as refeições.
-* **Sobremesa:** representa as sobremesas disponíveis para seleção.
-* **Pedido:** representa a composição de refeições escolhida pelo assinante.
-* **EnderecoEntrega:** representa o local definido para a entrega das refeições.
-* **Pagamento:** representa uma tentativa de pagamento referente ao pedido.
-* **CartaoCredito:** representa os dados do cartão utilizados no pagamento.
-* **Protocolo:** representa o comprovante gerado após a confirmação da assinatura.
+### Enumerações
+
+* **StatusAssinatura:** PENDENTE, ATIVA, CANCELADA
+* **StatusPedido:** EM_MONTAGEM, CONFIRMADO, ENTREGUE
+* **StatusPagamento:** PENDENTE, APROVADO, RECUSADO
 
 ---
 
 ## 4. Atributos das classes
 
-### Assinante
-
-* `celular: String`
-* `dataAceiteTermos: Date`
-
-### CodigoConfirmacao
-
-* `codigo: String`
-* `dataEnvio: DateTime`
-* `confirmado: Boolean`
-* `numeroTentativas: Integer`
-
-### Plano
-
-* `nome: String`
-* `quantidadeRefeicoes: Integer`
-* `frequenciaEntrega: String`
-* `valor: Decimal`
-
-### Assinatura
-
-* `diaSemanaEntrega: String`
-* `dataPrimeiraEntrega: Date`
-* `renovacaoAutomatica: Boolean`
-* `status: String`
-
-### PreferenciaAlimentar
-
-* `nome: String`
-* `descricao: String`
-
-### Cardapio
-
-* `nome: String`
-
-### PratoPrincipal
-
-* `nome: String`
-* `foto: String`
-
-### Acompanhamento
-
-* `nome: String`
-* `foto: String`
-
-### Sobremesa
-
-* `nome: String`
-* `foto: String`
-
-### Pedido
-
-* `valorTotal: Decimal`
-* `dataPedido: DateTime`
-* `status: String`
-
-### EnderecoEntrega
-
-* `cep: String`
-* `rua: String`
-* `numero: String`
-* `complemento: String [0..1]`
-* `bairro: String`
-* `cidade: String`
-* `estado: String`
-
-### Pagamento
-
-* `valor: Decimal`
-* `dataPagamento: DateTime`
-* `status: String`
-
-### CartaoCredito
-
-* `numero: String`
-* `nomeTitular: String`
-* `validade: String`
-* `cvv: String`
-* `bandeira: String`
-
-### Protocolo
-
-* `numero: String`
-* `dataEmissao: DateTime`
+| Classe | Atributos |
+|---|---|
+| Assinante | `celular: String`, `dataAceiteTermos: Date` |
+| CodigoConfirmacao | `codigo: String`, `dataEnvio: DateTime`, `confirmado: Boolean`, `numeroTentativas: Integer` |
+| Plano | `nome: String`, `quantidadeRefeicoes: Integer`, `frequenciaEntrega: String`, `valor: Decimal` |
+| Assinatura | `diaSemanaEntrega: String`, `dataPrimeiraEntrega: Date`, `renovacaoAutomatica: Boolean`, `status: StatusAssinatura` |
+| PreferenciaAlimentar | `nome: String`, `descricao: String` |
+| Cardapio | `nome: String` |
+| ItemCardapio (abstrata) | `nome: String`, `foto: String` (herdados por PratoPrincipal, Acompanhamento e Sobremesa) |
+| Pedido | `valorTotal: Decimal`, `dataPedido: DateTime`, `status: StatusPedido` |
+| ItemPedido | `quantidade: Integer` |
+| EnderecoEntrega | `cep: String`, `rua: String`, `numero: String`, `complemento: String [0..1]`, `bairro: String`, `cidade: String`, `estado: String` |
+| Pagamento | `valor: Decimal`, `dataPagamento: DateTime`, `codigoAutorizacao: String [0..1]`, `status: StatusPagamento` |
+| CartaoCredito | `numero: String`, `nomeTitular: String`, `validade: String`, `cvv: String`, `bandeira: String` |
+| OperadoraCartao | `nome: String` |
+| Protocolo | `numero: String`, `dataEmissao: DateTime` |
 
 ---
 
 ## 5. Associações e multiplicidades
 
-As principais associações representadas no modelo são:
+O sentido de leitura segue a seta ao lado do nome de cada associação no diagrama.
 
-* Um **Assinante** pode receber nenhum ou vários códigos de confirmação, enquanto cada **CodigoConfirmacao** pertence a exatamente um assinante.
-* Um **Assinante** pode assinar diferentes planos, e um **Plano** pode ser contratado por diferentes assinantes.
-* A classe **Assinatura** representa o relacionamento entre o assinante e o plano contratado.
-* Um **Assinante** seleciona uma ou mais preferências alimentares, e uma mesma preferência pode ser selecionada por vários assinantes.
-* Uma **Assinatura** gera um ou mais pedidos, enquanto cada **Pedido** pertence a uma assinatura.
-* Um **Pedido** seleciona um ou mais pratos principais, acompanhamentos e sobremesas.
-* Um **Cardapio** oferece um ou mais pratos principais, acompanhamentos e sobremesas.
-* Um **Pedido** possui um endereço de entrega.
-* Um **Pedido** pode possuir nenhuma ou várias tentativas de pagamento, enquanto cada **Pagamento** pertence a um único pedido.
-* Cada **Pagamento** utiliza um cartão de crédito, e um mesmo **CartaoCredito** pode ser utilizado em diferentes pagamentos.
-* Uma **Assinatura** pode gerar um protocolo após a confirmação do pagamento.
+| Associação | Leitura | Multiplicidade |
+|---|---|---|
+| Assinante — CodigoConfirmacao | Assinante **recebe** CodigoConfirmacao | 1 — 0..* |
+| Assinante — Plano | Assinante **contrata** Plano | 0..* — 0..1 |
+| Assinante — PreferenciaAlimentar | Assinante **informa** PreferenciaAlimentar | 0..* — 1..* |
+| Assinatura — Pedido | Assinatura **gera** Pedido | 1 — 1..* |
+| Pedido — ItemPedido | Pedido **contém** ItemPedido | 1 — 1..* |
+| ItemPedido — ItemCardapio | ItemPedido **refere-se a** ItemCardapio | 0..* — 1 |
+| Cardapio — ItemCardapio | Cardapio **oferece** ItemCardapio | 0..* — 1..* |
+| Pedido — EnderecoEntrega | Pedido **é entregue em** EnderecoEntrega | 0..* — 1 |
+| Assinatura — Pagamento | Assinatura **é paga por** Pagamento | 1 — 0..* |
+| Pagamento — CartaoCredito | Pagamento **utiliza** CartaoCredito | 0..* — 1 |
+| OperadoraCartao — Pagamento | OperadoraCartao **autoriza** Pagamento | 1 — 0..* |
+| Assinatura — Protocolo | Assinatura **gera** Protocolo | 1 — 0..1 |
+
+* Um assinante contrata **no máximo um plano** por vez, e um plano pode ser contratado por vários assinantes.
+* O pagamento pertence à **Assinatura**: é ela que é cobrada, e cada tentativa (aprovada ou recusada) gera um novo Pagamento.
+* Os alimentos escolhidos ficam em **ItemPedido**, que guarda a quantidade de cada item.
 
 ---
 
@@ -155,38 +100,26 @@ As principais associações representadas no modelo são:
 
 ### Associação simples
 
-A associação simples foi utilizada para representar relações gerais entre as classes, como:
+Usada nas relações em que as classes existem de forma independente uma da outra: Assinante e CodigoConfirmacao, Assinante e PreferenciaAlimentar, Assinatura e Pedido, Assinatura e Pagamento, Pagamento e CartaoCredito, OperadoraCartao e Pagamento, Pedido e EnderecoEntrega, Assinatura e Protocolo, ItemPedido e ItemCardapio.
 
-* Assinante e CodigoConfirmacao;
-* Assinante e PreferenciaAlimentar;
-* Assinatura e Pedido;
-* Pedido e Pagamento;
-* Pagamento e CartaoCredito.
+* **Pedido e EnderecoEntrega** deixou de ser composição: o mesmo endereço pode ser usado em vários pedidos da assinatura e continua existindo depois que um pedido é entregue.
+* **Assinatura e Protocolo** deixou de ser composição: o protocolo é um comprovante emitido uma vez e precisa continuar existindo como registro, mesmo que a assinatura seja cancelada.
 
 ### Classe associativa
 
-A classe **Assinatura** foi utilizada como classe associativa no relacionamento entre **Assinante** e **Plano**.
-
-Esse relacionamento possui informações próprias, como dia da semana da entrega, data da primeira entrega, renovação automática e status da assinatura.
-
-### Agregação
-
-A agregação foi utilizada entre **Cardapio** e os elementos oferecidos:
-
-* PratoPrincipal;
-* Acompanhamento;
-* Sobremesa.
-
-O cardápio agrupa esses elementos, mas eles podem existir independentemente de um cardápio específico.
+**Assinatura** é a classe associativa da associação entre **Assinante** e **Plano**. Ela guarda os dados da contratação: dia da semana da entrega, data da primeira entrega, renovação automática e status.
 
 ### Composição
 
-A composição foi utilizada nos relacionamentos em que uma classe representa uma parte diretamente vinculada a outra:
+**Pedido ◆— ItemPedido:** cada ItemPedido só existe dentro do seu pedido. Ele é criado na montagem do pedido e removido junto com ele.
 
-* Assinatura e Protocolo;
-* Pedido e EnderecoEntrega.
+### Agregação
 
-O protocolo é gerado para uma assinatura específica, enquanto o endereço de entrega representa o local definido para aquele pedido.
+**Cardapio ◇— ItemCardapio:** o cardápio agrupa os itens oferecidos, mas os itens existem por conta própria e podem fazer parte de vários cardápios (por isso a multiplicidade 0..* do lado do Cardapio). Se um cardápio for retirado, os pratos, acompanhamentos e sobremesas continuam cadastrados.
+
+### Generalização
+
+**ItemCardapio** é uma classe abstrata especializada em **PratoPrincipal**, **Acompanhamento** e **Sobremesa**. Assim, o cardápio e o pedido se relacionam com o item de forma única, sem repetir a mesma associação para cada tipo de alimento.
 
 ---
 
@@ -197,20 +130,37 @@ A entrega foi feita em conjunto, com a mesma participação dos dois integrantes
 | Atividade | Gustavo Domingues | Valter Augusto |
 |---|:-:|:-:|
 | Definição das classes, atributos e associações | ✔ | ✔ |
-| Elaboração do diagrama no draw.io | ✔ | ✔ |
+| Elaboração do diagrama | ✔ | ✔ |
+| Revisão a partir do feedback | ✔ | ✔ |
 | Redação desta página da Wiki | ✔ | ✔ |
-
-Arquivo-fonte do diagrama: [DiagramaDominio.drawio](https://github.com/valternarcizo/Minha-Refeicao-N2/blob/main/docs/DiagramaDominio.drawio)
 
 ---
 
-## 8. Considerações finais
+## 8. Revisão a partir do feedback
 
-O Diagrama de Classes de Domínio apresenta os principais elementos envolvidos na realização da assinatura de um plano de refeições.
+| Ponto do feedback | O que foi alterado |
+|---|---|
+| Faltou a Operadora de Cartão de Crédito | Criada a classe **OperadoraCartao**, que autoriza o Pagamento, e o atributo `codigoAutorizacao` em Pagamento |
+| Quantidade de tentativas e enumerações | `numeroTentativas` mantido em CodigoConfirmacao; criadas as enumerações **StatusAssinatura**, **StatusPedido** e **StatusPagamento** |
+| Multiplicidade entre Pedido e alimentos (falta ItemPedido) | Criada **ItemPedido** (com `quantidade`), em composição com Pedido e ligada a ItemCardapio |
+| Assinante e Plano muitos-para-muitos | Multiplicidade revista para 0..* — 0..1: o assinante contrata um plano por vez, e Assinatura continua como classe associativa |
+| Pagamento é da Assinatura, não do Pedido | Pagamento agora se associa a **Assinatura** |
+| Composições inadequadas | Pedido–EnderecoEntrega e Assinatura–Protocolo passaram a ser associações simples |
+| Agregações de Cardapio precisam ser justificadas | Agregação mantida e justificada na seção 6, agora com a superclasse ItemCardapio |
+| Padronizar a notação | Todas as associações têm nome, sentido de leitura e multiplicidade nas duas pontas |
 
-O modelo permite visualizar como o assinante escolhe um plano, registra preferências alimentares, seleciona as refeições, informa o endereço de entrega, realiza o pagamento e recebe um protocolo de confirmação.
+<details>
+<summary>Ver o diagrama da versão original entregue</summary>
 
-As classes, atributos, associações, sentidos de leitura e multiplicidades foram definidos de acordo com as informações presentes no cenário de uso proposto.
+<img width="1337" height="1176" alt="Diagrama de Classes de Domínio - versão original" src="https://github.com/user-attachments/assets/62ba486f-897c-47fc-9c37-38a3b65c2916" />
+
+</details>
+
+---
+
+## 9. Considerações finais
+
+O Diagrama de Classes de Domínio apresenta os principais elementos envolvidos na assinatura de um plano de refeições: o assinante escolhe um plano, informa suas preferências, monta o pedido com os itens do cardápio, informa o endereço de entrega, paga a assinatura com autorização da operadora do cartão e recebe um protocolo de confirmação.
 
 ---
 
