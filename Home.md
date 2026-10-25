@@ -35,8 +35,8 @@ A **Minha Refeição** é uma plataforma de assinatura de refeições (marmitas)
 
 ## Arquivos do projeto
 
-- 📄 [Protótipo - Sequência de Telas (PDF)](https://github.com/valternarcizo/Minha-Refeicao-N2/blob/main/docs/N1-Prototipo-Sequencia-de-Telas.pdf)
-- 🧩 [Diagrama de Classes de Domínio (draw.io)](https://github.com/valternarcizo/Minha-Refeicao-N2/blob/main/docs/DiagramaDominio.drawio)
+- 📄 [Protótipo - Sequência de Telas (PDF)](https://github.com/valternarcizo/minha-refeicao/blob/main/docs/N1-Prototipo-Sequencia-de-Telas.pdf)
+- 🧩 [Diagrama de Classes de Domínio (draw.io)](https://github.com/valternarcizo/minha-refeicao/blob/main/docs/DiagramaDominio-v2.drawio)
 - 🎥 [Vídeo da Entrega 1](https://youtu.be/P-9DP-OpjdQ)
 
 ## Outras atividades da disciplina
