@@ -54,7 +54,7 @@ A entrega foi feita em conjunto, com a mesma participação dos dois integrantes
 
 ## 7. Material de referência da N1
 
-- [N1 - Protótipo (Sequência de Telas)](https://github.com/valternarcizo/Minha-Refeicao-N2/blob/main/docs/N1-Prototipo-Sequencia-de-Telas.pdf)
+- [N1 - Protótipo (Sequência de Telas)](https://github.com/valternarcizo/minha-refeicao/blob/main/docs/N1-Prototipo-Sequencia-de-Telas.pdf)
 - [N1 - Entrega 1 - Protótipo e Lista de Classes Candidatas](N1-%E2%80%90-Entrega-1-%E2%80%90-Prot%C3%B3tipo-e-Lista-de-Classes-Candidatas)
 - [N1 - Entrega 2 - Diagrama de Classes de Domínio](N1-%E2%80%90-Entrega-2-%E2%80%90-Diagrama-de-Classes-de-Dom%C3%ADnio)
 
