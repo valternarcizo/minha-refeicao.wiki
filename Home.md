@@ -1,6 +1,6 @@
 # Minha Refeição - Projeto de Software
 
-**Componente:** Projeto de Software - Universidade Presbiteriana Mackenzie - 2026/2
+**Componente:** Projeto de Software - Universidade Presbiteriana Mackenzie - 2026/2  
 **Caso de uso:** Assinar Plano de Refeições
 
 | Integrante | RA |
