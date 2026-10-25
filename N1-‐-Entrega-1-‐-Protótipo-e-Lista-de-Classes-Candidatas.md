@@ -56,7 +56,7 @@ Após a aprovação do pagamento, o sistema apresenta a confirmação da assinat
 
 O protótipo foi desenvolvido com base no fluxo principal do caso de uso **"Assinar Plano de Refeições"**, representando a interação do assinante com o sistema durante o processo de contratação.
 
-📄 **[Visualizar Protótipo - Sequência de Telas](https://github.com/valternarcizo/Minha-Refeicao-N2/blob/main/docs/N1-Prototipo-Sequencia-de-Telas.pdf)**
+📄 **[Visualizar Protótipo - Sequência de Telas](https://github.com/valternarcizo/minha-refeicao/blob/main/docs/N1-Prototipo-Sequencia-de-Telas.pdf)**
 
 ---
 
