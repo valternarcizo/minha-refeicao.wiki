@@ -18,9 +18,9 @@ Por se tratar de um modelo de domínio, foram representados os elementos relacio
 
 ## 2. Diagrama de Classes de Domínio
 
-![Diagrama de Classes de Domínio - versão revisada](https://raw.githubusercontent.com/valternarcizo/Minha-Refeicao-N2/main/docs/DiagramaDominio-v2.png)
+![Diagrama de Classes de Domínio - versão revisada](https://raw.githubusercontent.com/valternarcizo/Minha-Refeicao-N2/main/docs/DiagramaDominio-v2.png?v=2)
 
-Arquivo-fonte do diagrama: [DiagramaDominio-v2.puml](https://github.com/valternarcizo/Minha-Refeicao-N2/blob/main/docs/DiagramaDominio-v2.puml)
+Arquivo-fonte do diagrama (draw.io): [DiagramaDominio-v2.drawio](https://github.com/valternarcizo/Minha-Refeicao-N2/blob/main/docs/DiagramaDominio-v2.drawio)
 
 ---
 
