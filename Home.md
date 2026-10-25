@@ -1,53 +1,48 @@
-# N2 - Entrega 3 - Diagrama de Sequência e Diagrama de Classes de Projeto
+# Minha Refeição - Projeto de Software
 
-## Nomes:
-## Gustavo Domingues - RA: 10743453
-## Valter Augusto - RA: 10736233
+**Componente:** Projeto de Software - Universidade Presbiteriana Mackenzie - 2026/2
+**Caso de uso:** Assinar Plano de Refeições
 
-## 1. Introdução
+| Integrante | RA |
+|---|---|
+| Gustavo Domingues | 10743453 |
+| Valter Augusto | 10736233 |
 
-Nesta Wiki estão o **Diagrama de Sequência** e o **Diagrama de Classes de Projeto** de cada cenário do caso de uso **“Assinar Plano de Refeições”**, da plataforma **Minha Refeição**. Os cenários seguem a mesma sequência de telas do protótipo da N1, e as classes de domínio são as mesmas do Diagrama de Classes de Domínio entregue anteriormente.
+## Sobre o projeto
 
-**Fluxo do protótipo:** Identificação → Validação → Plano → Preferências → Pratos → Acompanhamentos → Sobremesas → Resumo → Endereço → Pagamento → Confirmação
+A **Minha Refeição** é uma plataforma de assinatura de refeições (marmitas). Nesta Wiki estão os modelos UML do caso de uso **"Assinar Plano de Refeições"** e, na N2, a implementação em Java a partir desses modelos, seguindo os princípios de encapsulamento, alta coesão e baixo acoplamento.
 
-## 2. Cenários do caso de uso
+**Fluxo principal:** Identificação → Validação → Plano → Preferências → Pratos → Acompanhamentos → Sobremesas → Resumo → Endereço → Pagamento → Confirmação
 
-| Cenário | Telas do protótipo | Estímulos do ator |
-|---|---|---|
-| [Cenário 1 - Identificar Assinante](Cen%C3%A1rio-1-%E2%80%90-Identificar-Assinante) | Telas 1 e 2 | informarCelular, informarCodigo |
-| [Cenário 2 - Selecionar Plano](Cen%C3%A1rio-2-%E2%80%90-Selecionar-Plano) | Tela 3 | selecionarPlano |
-| [Cenário 3 - Informar Preferências Alimentares](Cen%C3%A1rio-3-%E2%80%90-Informar-Prefer%C3%AAncias-Alimentares) | Tela 4 | marcarPreferencias, continuar |
-| [Cenário 4 - Montar Refeições e Revisar Pedido](Cen%C3%A1rio-4-%E2%80%90-Montar-Refei%C3%A7%C3%B5es-e-Revisar-Pedido) | Telas 5 a 8 | selecionarPratos, selecionarAcompanhamentos, selecionarSobremesas, confirmarResumo |
-| [Cenário 5 - Informar Endereço de Entrega](Cen%C3%A1rio-5-%E2%80%90-Informar-Endere%C3%A7o-de-Entrega) | Tela 9 | informarCEP, informarNumeroComplemento, continuar |
-| [Cenário 6 - Realizar Pagamento e Confirmar Assinatura](Cen%C3%A1rio-6-%E2%80%90-Realizar-Pagamento-e-Confirmar-Assinatura) | Telas 10 e 11 | informarDadosCartao, finalizarAssinatura |
-| [Diagrama de Classes de Projeto Consolidado](Diagrama-de-Classes-de-Projeto-Consolidado) | Todas | - |
+## Entregas
 
-Cada página de cenário tem: os estímulos gerados pelo ator, o diagrama de sequência, o diagrama de classes de projeto e uma tabela com os métodos de cada classe.
+| Avaliação | Entrega | Conteúdo | Status |
+|---|---|---|---|
+| N1 | [Entrega 1 - Protótipo e Lista de Classes](N1-%E2%80%90-Entrega-1-%E2%80%90-Prot%C3%B3tipo-e-Lista-de-Classes-Candidatas) | Storyboard, protótipo das 11 telas, lista de classes candidatas e vídeo | ✅ Entregue |
+| N1 | [Entrega 2 - Diagrama de Classes de Domínio](N1-%E2%80%90-Entrega-2-%E2%80%90-Diagrama-de-Classes-de-Dom%C3%ADnio) | Diagrama de domínio, atributos, associações e multiplicidades | ✅ Entregue |
+| N2 | [Entrega 3 - Diagramas de Sequência e de Classes de Projeto](N2-%E2%80%90-Entrega-3-%E2%80%90-Diagrama-de-Sequ%C3%AAncia-e-Diagrama-de-Classes-de-Projeto) | 6 cenários com diagrama de sequência e de classes de projeto, mais o diagrama consolidado | ✅ Entregue |
+| N2 | Entrega 4 - Implementação do Cenário do Caso de Uso | Código Java, README de compilação/execução e vídeo | ⏳ Em andamento (prazo 15/11) |
 
-## 3. Classes de projeto novas
+## Cenários da N2
 
-Além das classes de domínio, os diagramas de sequência geraram as seguintes classes de projeto:
+1. [Cenário 1 - Identificar Assinante](Cen%C3%A1rio-1-%E2%80%90-Identificar-Assinante) (Telas 1 e 2)
+2. [Cenário 2 - Selecionar Plano](Cen%C3%A1rio-2-%E2%80%90-Selecionar-Plano) (Tela 3)
+3. [Cenário 3 - Informar Preferências Alimentares](Cen%C3%A1rio-3-%E2%80%90-Informar-Prefer%C3%AAncias-Alimentares) (Tela 4)
+4. [Cenário 4 - Montar Refeições e Revisar Pedido](Cen%C3%A1rio-4-%E2%80%90-Montar-Refei%C3%A7%C3%B5es-e-Revisar-Pedido) (Telas 5 a 8)
+5. [Cenário 5 - Informar Endereço de Entrega](Cen%C3%A1rio-5-%E2%80%90-Informar-Endere%C3%A7o-de-Entrega) (Tela 9)
+6. [Cenário 6 - Realizar Pagamento e Confirmar Assinatura](Cen%C3%A1rio-6-%E2%80%90-Realizar-Pagamento-e-Confirmar-Assinatura) (Telas 10 e 11)
+7. [Diagrama de Classes de Projeto Consolidado](Diagrama-de-Classes-de-Projeto-Consolidado)
 
-| Tipo | Classes | Responsabilidade |
-|---|---|---|
-| Fronteira | `TelaIdentificacao`, `TelaPlanos`, `TelaPreferencias`, `TelaMontagemPedido`, `TelaEndereco`, `TelaPagamento` | Representam as telas do protótipo: recebem as ações do assinante e chamam o controlador |
-| Controlador | `ControladorAssinatura` | Controlador do caso de uso: recebe cada operação vinda das telas e coordena os demais objetos. Guarda o assinante, a assinatura, o pedido e o cardápio em uso |
-| Coleções | `ColecaoAssinantes`, `ColecaoPlanos`, `ColecaoPreferencias`, `ColecaoCardapios`, `ColecaoAssinaturas` | Guardam os objetos de domínio e fazem as buscas (por id, por celular, planos ativos, cardápio vigente) |
-| Serviços e processadores | `ServicoSMS`, `ServicoConsultaCEP`, `ProcessadorPagamento`, `GeradorProtocolo` | Enviam o código por SMS, preenchem o endereço pelo CEP, processam o pagamento e geram o número do protocolo |
-| Sistema externo | `OperadoraCartao` | Autoriza o pagamento no cartão de crédito |
+## Arquivos do projeto
 
-As 14 classes de domínio (`Assinante`, `CodigoConfirmacao`, `Plano`, `Assinatura`, `PreferenciaAlimentar`, `Cardapio`, `PratoPrincipal`, `Acompanhamento`, `Sobremesa`, `Pedido`, `EnderecoEntrega`, `Pagamento`, `CartaoCredito`, `Protocolo`) aparecem com o estereótipo «entidade» e recebem os métodos que surgiram nos diagramas de sequência.
+- 📄 [Protótipo - Sequência de Telas (PDF)](https://github.com/valternarcizo/Minha-Refeicao-N2/blob/main/docs/N1-Prototipo-Sequencia-de-Telas.pdf)
+- 🧩 [Diagrama de Classes de Domínio (draw.io)](https://github.com/valternarcizo/Minha-Refeicao-N2/blob/main/docs/DiagramaDominio.drawio)
+- 🎥 [Vídeo da Entrega 1](https://youtu.be/P-9DP-OpjdQ)
 
-## 4. Notação utilizada
+## Outras atividades da disciplina
 
-- **Diagramas de sequência:** as mensagens mostram a assinatura do método no formato `metodo(parametro: Tipo): Retorno`; «cria» indica a criação de um objeto; os blocos `alt` e `loop` são os fragmentos da UML para alternativa e repetição.
-- **Diagramas de classes de projeto:** seta cheia = associação navegável; linha sem seta = associação nos dois sentidos; losango vazio = agregação; losango cheio = composição; seta tracejada = dependência (a classe só usa ou cria a outra, sem guardar referência).
-- **Estereótipos:** «fronteira», «controle», «coleção», «serviço», «processador», «sistema externo» e «entidade».
+- [Projeto de Animação - Alice (Tópico 01)](https://github.com/ggustavooliveiraa/proj-Alice/wiki)
 
-## 5. Critérios usados na distribuição das responsabilidades
+## Divisão do trabalho
 
-Cada ação do assinante nas telas vira uma operação do `ControladorAssinatura`, que distribui o trabalho entre as coleções, os serviços e as entidades. Usamos os padrões GRASP **Controlador**, **Criador** (por exemplo, `Assinatura` cria `Pedido`, `Pedido` cria `EnderecoEntrega` e `Pagamento`, `Assinatura` cria `Protocolo`) e **Especialista na Informação** (por exemplo, `Pedido.calcularValorTotal()` e `CodigoConfirmacao.verificar()`). Todo método que aparece em uma mensagem do diagrama de sequência foi colocado na classe que recebe essa mensagem, e as associações do diagrama de classes de projeto existem porque um objeto precisa enviar mensagens para o outro.
-
-## 6. Protótipo de referência
-
-[N1 - Protótipo (Sequência de Telas)](https://github.com/ggustavooliveiraa/Proj-Soft/blob/main/N1%20-Prot%C3%B3tipo%20(Sequencia%20de%20Telas).pdf)
+Todas as entregas foram feitas em conjunto, com a mesma participação dos dois integrantes.
