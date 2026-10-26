@@ -1,18 +1,27 @@
 # Cenário 4 - Montar Refeições e Revisar Pedido
 
 **Caso de uso:** Assinar Plano de Refeições  
+**Passos do caso de uso:** 11 a 19 do fluxo principal e FA2 - Quantidade de refeições incompatível com o plano  
 **Telas do protótipo:** Telas 5 a 8 - Pratos, Acompanhamentos, Sobremesas e Resumo do Pedido
 
-## 1. Estímulos do ator (Assinante)
+## 1. Protótipo
+
+| Tela 5 - Pratos principais | Tela 6 - Acompanhamentos |
+|---|---|
+| ![Tela 5](https://raw.githubusercontent.com/valternarcizo/minha-refeicao/main/docs/prototipo/tela-05.jpg) | ![Tela 6](https://raw.githubusercontent.com/valternarcizo/minha-refeicao/main/docs/prototipo/tela-06.jpg) |
+| **Tela 7 - Sobremesas** | **Tela 8 - Resumo do pedido** |
+| ![Tela 7](https://raw.githubusercontent.com/valternarcizo/minha-refeicao/main/docs/prototipo/tela-07.jpg) | ![Tela 8](https://raw.githubusercontent.com/valternarcizo/minha-refeicao/main/docs/prototipo/tela-08.jpg) |
+
+## 2. Estímulos do ator (Assinante)
 
 - `selecionarPratos(pratos)`: escolhe os pratos principais.
 - `selecionarAcompanhamentos(itens)`: escolhe os acompanhamentos.
 - `selecionarSobremesas(itens)`: escolhe as sobremesas.
 - `confirmarResumo()`: confere o resumo do pedido e continua.
 
-## 2. Diagrama de Sequência
+## 3. Diagrama de Sequência
 
-Para cada item escolhido, o controlador busca o item no `Cardapio` e o adiciona ao `Pedido`. Depois das sobremesas, o `Pedido` calcula o valor total consultando o `Plano` da `Assinatura`, e o resumo é mostrado na Tela 8. Ao confirmar o resumo, o pedido fica aguardando o endereço e o pagamento.
+Antes de adicionar os pratos, o `Pedido` verifica no `Plano` da `Assinatura` se a quantidade escolhida cabe no limite de refeições. Se passar do limite, o sistema informa o limite e pede que o assinante ajuste a seleção (FA2). Cada item escolhido é buscado no `Cardapio` e adicionado ao `Pedido`, que cria um `ItemPedido` com a quantidade (composição). Depois das sobremesas, o `Pedido` calcula o valor total a partir do valor do plano e o resumo é mostrado na Tela 8.
 
 ```mermaid
 sequenceDiagram
@@ -22,24 +31,36 @@ sequenceDiagram
     participant C as :ControladorAssinatura
     participant Car as c: Cardapio
     participant Ped as ped: Pedido
+    participant IP as ip: ItemPedido
     participant S as s: Assinatura
     participant P as p: Plano
 
     A->>T: selecionarPratos(3 pratos)
-    T->>+C: selecionarPratos(idsPratos: int[]): void
-    loop para cada id em idsPratos
-        C->>Car: buscarPrato(id: int): PratoPrincipal
-        C->>Ped: adicionarPrato(prato: PratoPrincipal): void
+    T->>+C: selecionarPratos(idsPratos: int[]): boolean
+    C->>Ped: cabeNoPlano(quantidade: int): boolean
+    Ped->>S: getPlano(): Plano
+    Ped->>P: getQuantidadeRefeicoes(): Integer
+    alt quantidade > quantidadeRefeicoes do plano
+        C-->>T: false
+        T-->>A: informa o limite de refeições do plano e pede para ajustar a seleção
+    else quantidade dentro do limite
+        loop para cada id em idsPratos
+            C->>Car: buscarItem(id: int): ItemCardapio
+            C->>Ped: adicionarItem(item: ItemCardapio, quantidade: int): void
+            Ped->>IP: «cria» ItemPedido(item: ItemCardapio, quantidade: int)
+        end
+        C->>Car: listarAcompanhamentos(): Acompanhamento[]
+        C-->>T: acompanhamentos: Acompanhamento[]
+        T-->>A: exibe Tela 6 - Acompanhamentos
     end
-    C->>Car: listarAcompanhamentos(): Acompanhamento[]
-    C-->>-T: acompanhamentos: Acompanhamento[]
-    T-->>A: exibe Tela 6 - Acompanhamentos
+    deactivate C
 
     A->>T: selecionarAcompanhamentos(2 itens)
     T->>+C: selecionarAcompanhamentos(ids: int[]): void
     loop para cada id em ids
-        C->>Car: buscarAcompanhamento(id: int): Acompanhamento
-        C->>Ped: adicionarAcompanhamento(acomp: Acompanhamento): void
+        C->>Car: buscarItem(id: int): ItemCardapio
+        C->>Ped: adicionarItem(item: ItemCardapio, quantidade: int): void
+        Ped->>IP: «cria» ItemPedido(item: ItemCardapio, quantidade: int)
     end
     C->>Car: listarSobremesas(): Sobremesa[]
     C-->>-T: sobremesas: Sobremesa[]
@@ -48,8 +69,9 @@ sequenceDiagram
     A->>T: selecionarSobremesas(2 itens)
     T->>+C: selecionarSobremesas(ids: int[]): Pedido
     loop para cada id em ids
-        C->>Car: buscarSobremesa(id: int): Sobremesa
-        C->>Ped: adicionarSobremesa(sobremesa: Sobremesa): void
+        C->>Car: buscarItem(id: int): ItemCardapio
+        C->>Ped: adicionarItem(item: ItemCardapio, quantidade: int): void
+        Ped->>IP: «cria» ItemPedido(item: ItemCardapio, quantidade: int)
     end
     C->>Ped: calcularValorTotal(): Decimal
     Ped->>S: getPlano(): Plano
@@ -58,13 +80,10 @@ sequenceDiagram
     T-->>A: exibe Tela 8 - Resumo do pedido
 
     A->>T: confirmarResumo()
-    T->>+C: confirmarPedido(): void
-    C->>Ped: confirmar(): void
-    C-->>-T: pedido confirmado
     T-->>A: exibe Tela 9 - Endereço de entrega
 ```
 
-## 3. Diagrama de Classes de Projeto
+## 4. Diagrama de Classes de Projeto
 
 ```mermaid
 classDiagram
@@ -80,35 +99,35 @@ classDiagram
         <<controle>>
         -pedidoAtual: Pedido
         -cardapioAtual: Cardapio
-        +selecionarPratos(idsPratos: int[]) void
+        +selecionarPratos(idsPratos: int[]) boolean
         +selecionarAcompanhamentos(ids: int[]) void
         +selecionarSobremesas(ids: int[]) Pedido
-        +confirmarPedido() void
     }
     class Cardapio {
         <<entidade>>
         -nome: String
-        +buscarPrato(id: int) PratoPrincipal
+        +buscarItem(id: int) ItemCardapio
         +listarAcompanhamentos() Acompanhamento[]
-        +buscarAcompanhamento(id: int) Acompanhamento
         +listarSobremesas() Sobremesa[]
-        +buscarSobremesa(id: int) Sobremesa
     }
     class Pedido {
         <<entidade>>
         -valorTotal: Decimal
         -dataPedido: DateTime
-        -status: String
-        +adicionarPrato(prato: PratoPrincipal) void
-        +adicionarAcompanhamento(acomp: Acompanhamento) void
-        +adicionarSobremesa(sobremesa: Sobremesa) void
+        -status: StatusPedido
+        +cabeNoPlano(quantidade: int) boolean
+        +adicionarItem(item: ItemCardapio, quantidade: int) void
         +calcularValorTotal() Decimal
-        +confirmar() void
+    }
+    class ItemPedido {
+        <<entidade>>
+        -quantidade: Integer
+        +ItemPedido(item: ItemCardapio, quantidade: int)
     }
     class Assinatura {
         <<entidade>>
         -diaSemanaEntrega: String
-        -status: String
+        -status: StatusAssinatura
         +getPlano() Plano
     }
     class Plano {
@@ -116,47 +135,52 @@ classDiagram
         -nome: String
         -quantidadeRefeicoes: Integer
         -valor: Decimal
+        +getQuantidadeRefeicoes() Integer
         +getValor() Decimal
+    }
+    class ItemCardapio {
+        <<abstract>>
+        -nome: String
+        -foto: String
     }
     class PratoPrincipal {
         <<entidade>>
-        -nome: String
-        -foto: String
     }
     class Acompanhamento {
         <<entidade>>
-        -nome: String
-        -foto: String
     }
     class Sobremesa {
         <<entidade>>
-        -nome: String
-        -foto: String
     }
     TelaMontagemPedido "1" --> "1" ControladorAssinatura : solicita
     ControladorAssinatura "1" --> "0..1" Cardapio : cardapioAtual
     ControladorAssinatura "1" --> "0..1" Pedido : pedidoAtual
-    Cardapio "0..*" o-- "1..*" PratoPrincipal : oferece
-    Cardapio "0..*" o-- "1..*" Acompanhamento : oferece
-    Cardapio "0..*" o-- "1..*" Sobremesa : oferece
-    Pedido "0..*" --> "1..*" PratoPrincipal : seleciona
-    Pedido "0..*" --> "0..*" Acompanhamento : seleciona
-    Pedido "0..*" --> "0..*" Sobremesa : seleciona
+    Cardapio "0..*" o-- "1..*" ItemCardapio : oferece
+    ItemCardapio <|-- PratoPrincipal
+    ItemCardapio <|-- Acompanhamento
+    ItemCardapio <|-- Sobremesa
+    Pedido "1" *-- "1..*" ItemPedido : contém
+    ItemPedido "0..*" --> "1" ItemCardapio : refere-se a
     Assinatura "1" -- "1..*" Pedido : gera
     Assinatura "0..*" --> "1" Plano : plano
     TelaMontagemPedido ..> Pedido : exibe resumo
 ```
 
-## 4. Métodos identificados no diagrama de sequência
+## 5. Métodos identificados no diagrama de sequência
 
 | Classe | Métodos |
 |---|---|
 | TelaMontagemPedido | `+selecionarPratos(pratos: String[]) void`<br>`+selecionarAcompanhamentos(itens: String[]) void`<br>`+selecionarSobremesas(itens: String[]) void`<br>`+confirmarResumo() void` |
-| ControladorAssinatura | `+selecionarPratos(idsPratos: int[]) void`<br>`+selecionarAcompanhamentos(ids: int[]) void`<br>`+selecionarSobremesas(ids: int[]) Pedido`<br>`+confirmarPedido() void` |
-| Cardapio | `+buscarPrato(id: int) PratoPrincipal`<br>`+listarAcompanhamentos() Acompanhamento[]`<br>`+buscarAcompanhamento(id: int) Acompanhamento`<br>`+listarSobremesas() Sobremesa[]`<br>`+buscarSobremesa(id: int) Sobremesa` |
-| Pedido | `+adicionarPrato(prato: PratoPrincipal) void`<br>`+adicionarAcompanhamento(acomp: Acompanhamento) void`<br>`+adicionarSobremesa(sobremesa: Sobremesa) void`<br>`+calcularValorTotal() Decimal`<br>`+confirmar() void` |
+| ControladorAssinatura | `+selecionarPratos(idsPratos: int[]) boolean`<br>`+selecionarAcompanhamentos(ids: int[]) void`<br>`+selecionarSobremesas(ids: int[]) Pedido` |
+| Cardapio | `+buscarItem(id: int) ItemCardapio`<br>`+listarAcompanhamentos() Acompanhamento[]`<br>`+listarSobremesas() Sobremesa[]` |
+| Pedido | `+cabeNoPlano(quantidade: int) boolean`<br>`+adicionarItem(item: ItemCardapio, quantidade: int) void`<br>`+calcularValorTotal() Decimal` |
+| ItemPedido | `+ItemPedido(item: ItemCardapio, quantidade: int)` |
 | Assinatura | `+getPlano() Plano` |
-| Plano | `+getValor() Decimal` |
+| Plano | `+getQuantidadeRefeicoes() Integer`<br>`+getValor() Decimal` |
+
+## 6. Fluxos alternativos tratados
+
+- **FA2 - Quantidade de refeições incompatível com o plano:** fragmento `alt [quantidade > quantidadeRefeicoes do plano]`. O `Pedido` verifica o limite no `Plano` antes de adicionar os pratos; se passar, a Tela 5 mostra o limite e o assinante ajusta a seleção, voltando ao mesmo ponto do fluxo.
 
 ---
 Anterior: [Cenário 3 - Informar Preferências Alimentares](Cen%C3%A1rio-3-%E2%80%90-Informar-Prefer%C3%AAncias-Alimentares) | [Início](Home) | Próximo: [Cenário 5 - Informar Endereço de Entrega](Cen%C3%A1rio-5-%E2%80%90-Informar-Endere%C3%A7o-de-Entrega)
