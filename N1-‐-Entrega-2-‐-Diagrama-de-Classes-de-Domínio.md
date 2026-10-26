@@ -18,7 +18,7 @@ Por se tratar de um modelo de domínio, foram representados os elementos relacio
 
 ## 2. Diagrama de Classes de Domínio
 
-![Diagrama de Classes de Domínio - versão revisada](https://raw.githubusercontent.com/valternarcizo/minha-refeicao/main/docs/DiagramaDominio-v2.png?v=2)
+![Diagrama de Classes de Domínio - versão revisada](https://raw.githubusercontent.com/valternarcizo/minha-refeicao/main/docs/DiagramaDominio-v2.png?v=3)
 
 Arquivo-fonte do diagrama (draw.io): [DiagramaDominio-v2.drawio](https://github.com/valternarcizo/minha-refeicao/blob/main/docs/DiagramaDominio-v2.drawio)
 
@@ -44,8 +44,8 @@ Arquivo-fonte do diagrama (draw.io): [DiagramaDominio-v2.drawio](https://github.
 
 ### Enumerações
 
-* **StatusAssinatura:** PENDENTE, ATIVA, CANCELADA
-* **StatusPedido:** EM_MONTAGEM, CONFIRMADO, ENTREGUE
+* **StatusAssinatura:** PENDENTE, AGUARDANDO_PAGAMENTO, ATIVA, CANCELADA
+* **StatusPedido:** EM_MONTAGEM, APROVADO, ENTREGUE
 * **StatusPagamento:** PENDENTE, APROVADO, RECUSADO
 
 ---
