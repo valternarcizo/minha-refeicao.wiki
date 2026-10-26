@@ -1,16 +1,23 @@
 # Cenário 1 - Identificar Assinante
 
 **Caso de uso:** Assinar Plano de Refeições  
+**Passos do caso de uso:** 1 a 5 do fluxo principal e FA1 - Código de confirmação inválido  
 **Telas do protótipo:** Telas 1 e 2 - Identificação do Assinante e Validação do Código
 
-## 1. Estímulos do ator (Assinante)
+## 1. Protótipo
+
+| Tela 1 - Identificação do Assinante | Tela 2 - Validação do Código |
+|---|---|
+| ![Tela 1](https://raw.githubusercontent.com/valternarcizo/minha-refeicao/main/docs/prototipo/tela-01.jpg) | ![Tela 2](https://raw.githubusercontent.com/valternarcizo/minha-refeicao/main/docs/prototipo/tela-02.jpg) |
+
+## 2. Estímulos do ator (Assinante)
 
 - `informarCelular(celular)`: o assinante informa o número de celular e pede o envio do código.
 - `informarCodigo(codigo)`: o assinante digita o código recebido por SMS e confirma.
 
-## 2. Diagrama de Sequência
+## 3. Diagrama de Sequência
 
-O controlador procura o assinante pelo celular e, se ele ainda não existir, cria um novo e o guarda na coleção. Depois registra o aceite dos termos, pede ao `Assinante` que gere o `CodigoConfirmacao` e usa o `ServicoSMS` para enviar o código. Na validação, o `Assinante` repassa a verificação para o seu código; se o código estiver correto, o controlador busca os planos ativos na `ColecaoPlanos` para montar a Tela 3.
+O controlador procura o assinante pelo celular e, se ele ainda não existir, cria um novo e o guarda na coleção. Depois registra o aceite dos termos, pede ao `Assinante` que gere o `CodigoConfirmacao` e usa o `ServicoSMS` para enviar o código. Na validação, o `Assinante` repassa a verificação para o seu código, que conta as tentativas. Se o código estiver correto, o controlador busca os planos ativos para montar a Tela 3. Se estiver errado, o assinante pode tentar de novo; na terceira tentativa inválida o código é encerrado e o sistema pede o envio de um novo código (FA1).
 
 ```mermaid
 sequenceDiagram
@@ -48,13 +55,22 @@ sequenceDiagram
         C-->>T: planos: Plano[]
         T-->>A: exibe Tela 3 - Escolha seu plano
     else código inválido
-        C-->>T: false
-        T-->>A: exibe mensagem de código inválido
+        C->>Ass: tentativasEsgotadas(): boolean
+        Ass->>Cod: tentativasEsgotadas(): boolean
+        alt numeroTentativas < 3
+            C-->>T: false
+            T-->>A: informa que o código não é válido e permite tentar novamente
+        else numeroTentativas = 3
+            C->>Ass: encerrarCodigo(): void
+            Ass->>Cod: invalidar(): void
+            C-->>T: false
+            T-->>A: encerra a validação e solicita o envio de um novo código
+        end
     end
     deactivate C
 ```
 
-## 3. Diagrama de Classes de Projeto
+## 4. Diagrama de Classes de Projeto
 
 ```mermaid
 classDiagram
@@ -93,9 +109,12 @@ classDiagram
         +registrarAceiteTermos(data: Date) void
         +gerarCodigoConfirmacao() CodigoConfirmacao
         +validarCodigo(codigo: String) boolean
+        +tentativasEsgotadas() boolean
+        +encerrarCodigo() void
     }
     class CodigoConfirmacao {
         <<entidade>>
+        -MAX_TENTATIVAS: Integer = 3$
         -codigo: String
         -dataEnvio: DateTime
         -confirmado: Boolean
@@ -103,6 +122,8 @@ classDiagram
         +CodigoConfirmacao()
         +verificar(codigo: String) boolean
         -registrarTentativa() void
+        +tentativasEsgotadas() boolean
+        +invalidar() void
     }
     class Plano {
         <<entidade>>
@@ -122,7 +143,7 @@ classDiagram
     TelaIdentificacao ..> Plano : exibe
 ```
 
-## 4. Métodos identificados no diagrama de sequência
+## 5. Métodos identificados no diagrama de sequência
 
 | Classe | Métodos |
 |---|---|
@@ -131,8 +152,12 @@ classDiagram
 | ColecaoAssinantes | `+buscarPorCelular(celular: String) Assinante`<br>`+adicionar(a: Assinante) void` |
 | ServicoSMS | `+enviarCodigo(celular: String, codigo: String) boolean` |
 | ColecaoPlanos | `+listarPlanosAtivos() Plano[]` |
-| Assinante | `+Assinante(celular: String)`<br>`+registrarAceiteTermos(data: Date) void`<br>`+gerarCodigoConfirmacao() CodigoConfirmacao`<br>`+validarCodigo(codigo: String) boolean` |
-| CodigoConfirmacao | `+CodigoConfirmacao()`<br>`+verificar(codigo: String) boolean`<br>`-registrarTentativa() void` |
+| Assinante | `+Assinante(celular: String)`<br>`+registrarAceiteTermos(data: Date) void`<br>`+gerarCodigoConfirmacao() CodigoConfirmacao`<br>`+validarCodigo(codigo: String) boolean`<br>`+tentativasEsgotadas() boolean`<br>`+encerrarCodigo() void` |
+| CodigoConfirmacao | `+CodigoConfirmacao()`<br>`+verificar(codigo: String) boolean`<br>`-registrarTentativa() void`<br>`+tentativasEsgotadas() boolean`<br>`+invalidar() void` |
+
+## 6. Fluxos alternativos tratados
+
+- **FA1 - Código de confirmação inválido:** fragmento `alt [código inválido]`. Com menos de 3 tentativas o assinante tenta novamente; na terceira tentativa inválida o código é invalidado e o sistema pede o envio de um novo código. O limite fica na constante `MAX_TENTATIVAS` de `CodigoConfirmacao`, que é quem conta as tentativas (Especialista na Informação).
 
 ---
 [Início](Home) | Próximo: [Cenário 2 - Selecionar Plano](Cen%C3%A1rio-2-%E2%80%90-Selecionar-Plano)
