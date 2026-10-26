@@ -1,16 +1,23 @@
 # Cenário 3 - Informar Preferências Alimentares
 
 **Caso de uso:** Assinar Plano de Refeições  
+**Passos do caso de uso:** 7 a 10 do fluxo principal  
 **Telas do protótipo:** Tela 4 - Preferências Alimentares
 
-## 1. Estímulos do ator (Assinante)
+## 1. Protótipo
+
+| Tela 4 - Preferências Alimentares |
+|---|
+| ![Tela 4](https://raw.githubusercontent.com/valternarcizo/minha-refeicao/main/docs/prototipo/tela-04.jpg) |
+
+## 2. Estímulos do ator (Assinante)
 
 - `marcarPreferencias(preferencias)`: o assinante marca Tradicional, Vegetariana e/ou Sem lactose.
 - `continuar()`: o assinante confirma as preferências.
 
-## 2. Diagrama de Sequência
+## 3. Diagrama de Sequência
 
-Cada preferência marcada é buscada na `ColecaoPreferencias` e adicionada ao `Assinante`. Em seguida a `Assinatura` cria o `Pedido`. O controlador pega o `Cardapio` vigente, que devolve apenas os pratos principais que atendem às preferências do assinante.
+Cada preferência marcada é buscada na `ColecaoPreferencias` e adicionada ao `Assinante`. Em seguida a `Assinatura` cria o `Pedido` (status `EM_MONTAGEM`). O controlador pega o `Cardapio` vigente, que devolve apenas os pratos principais que atendem às preferências do assinante, e consulta no `Plano` a quantidade de refeições permitida, que é mostrada na Tela 5 como limite da seleção.
 
 ```mermaid
 sequenceDiagram
@@ -22,6 +29,7 @@ sequenceDiagram
     participant Ass as a: Assinante
     participant S as s: Assinatura
     participant Ped as ped: Pedido
+    participant P as p: Plano
     participant CC as :ColecaoCardapios
     participant Car as c: Cardapio
     participant PP as pp: PratoPrincipal
@@ -35,16 +43,19 @@ sequenceDiagram
     end
     C->>S: gerarPedido(): Pedido
     S->>Ped: «cria» Pedido(assinatura: Assinatura)
+    Note over Ped: status = EM_MONTAGEM
+    C->>S: getPlano(): Plano
+    C->>P: getQuantidadeRefeicoes(): Integer
     C->>CC: obterCardapioVigente(): Cardapio
     C->>Car: listarPratos(prefs: PreferenciaAlimentar[]): PratoPrincipal[]
     loop para cada prato do cardápio
         Car->>PP: atende(prefs: PreferenciaAlimentar[]): boolean
     end
-    C-->>-T: pratos: PratoPrincipal[]
-    T-->>A: exibe Tela 5 - Escolha seus pratos
+    C-->>-T: pratos: PratoPrincipal[], limite: Integer
+    T-->>A: exibe Tela 5 - Escolha seus pratos (até "limite" refeições)
 ```
 
-## 3. Diagrama de Classes de Projeto
+## 4. Diagrama de Classes de Projeto
 
 ```mermaid
 classDiagram
@@ -86,14 +97,21 @@ classDiagram
     class Assinatura {
         <<entidade>>
         -diaSemanaEntrega: String
-        -status: String
+        -status: StatusAssinatura
         +gerarPedido() Pedido
+        +getPlano() Plano
+    }
+    class Plano {
+        <<entidade>>
+        -nome: String
+        -quantidadeRefeicoes: Integer
+        +getQuantidadeRefeicoes() Integer
     }
     class Pedido {
         <<entidade>>
         -valorTotal: Decimal
         -dataPedido: DateTime
-        -status: String
+        -status: StatusPedido
         +Pedido(assinatura: Assinatura)
     }
     class Cardapio {
@@ -101,10 +119,13 @@ classDiagram
         -nome: String
         +listarPratos(prefs: PreferenciaAlimentar[]) PratoPrincipal[]
     }
-    class PratoPrincipal {
-        <<entidade>>
+    class ItemCardapio {
+        <<abstract>>
         -nome: String
         -foto: String
+    }
+    class PratoPrincipal {
+        <<entidade>>
         +atende(prefs: PreferenciaAlimentar[]) boolean
     }
     TelaPreferencias "1" --> "1" ControladorAssinatura : solicita
@@ -116,14 +137,16 @@ classDiagram
     ControladorAssinatura "1" --> "0..1" Cardapio : cardapioAtual
     ColecaoPreferencias "1" o-- "0..*" PreferenciaAlimentar : armazena
     ColecaoCardapios "1" o-- "0..*" Cardapio : armazena
-    Assinante "0..*" --> "1..*" PreferenciaAlimentar : escolhe
+    Assinante "0..*" --> "1..*" PreferenciaAlimentar : informa
     Assinatura "1" -- "1..*" Pedido : gera
-    Cardapio "0..*" o-- "1..*" PratoPrincipal : oferece
+    Assinatura "0..*" --> "1" Plano : plano
+    Cardapio "0..*" o-- "1..*" ItemCardapio : oferece
+    ItemCardapio <|-- PratoPrincipal
     PratoPrincipal "0..*" --> "1..*" PreferenciaAlimentar : atende a
     TelaPreferencias ..> PratoPrincipal : exibe
 ```
 
-## 4. Métodos identificados no diagrama de sequência
+## 5. Métodos identificados no diagrama de sequência
 
 | Classe | Métodos |
 |---|---|
@@ -132,7 +155,8 @@ classDiagram
 | ColecaoPreferencias | `+buscarPorId(id: int) PreferenciaAlimentar` |
 | ColecaoCardapios | `+obterCardapioVigente() Cardapio` |
 | Assinante | `+adicionarPreferencia(pref: PreferenciaAlimentar) void` |
-| Assinatura | `+gerarPedido() Pedido` |
+| Assinatura | `+gerarPedido() Pedido`<br>`+getPlano() Plano` |
+| Plano | `+getQuantidadeRefeicoes() Integer` |
 | Pedido | `+Pedido(assinatura: Assinatura)` |
 | Cardapio | `+listarPratos(prefs: PreferenciaAlimentar[]) PratoPrincipal[]` |
 | PratoPrincipal | `+atende(prefs: PreferenciaAlimentar[]) boolean` |
