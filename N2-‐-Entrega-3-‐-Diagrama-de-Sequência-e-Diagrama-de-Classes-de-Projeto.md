@@ -19,10 +19,22 @@ Nesta Wiki estão o **Diagrama de Sequência** e o **Diagrama de Classes de Proj
 | [Cenário 3 - Informar Preferências Alimentares](Cen%C3%A1rio-3-%E2%80%90-Informar-Prefer%C3%AAncias-Alimentares) | Tela 4 | marcarPreferencias, continuar |
 | [Cenário 4 - Montar Refeições e Revisar Pedido](Cen%C3%A1rio-4-%E2%80%90-Montar-Refei%C3%A7%C3%B5es-e-Revisar-Pedido) | Telas 5 a 8 | selecionarPratos, selecionarAcompanhamentos, selecionarSobremesas, confirmarResumo |
 | [Cenário 5 - Informar Endereço de Entrega](Cen%C3%A1rio-5-%E2%80%90-Informar-Endere%C3%A7o-de-Entrega) | Tela 9 | informarCEP, informarNumeroComplemento, continuar |
-| [Cenário 6 - Realizar Pagamento e Confirmar Assinatura](Cen%C3%A1rio-6-%E2%80%90-Realizar-Pagamento-e-Confirmar-Assinatura) | Telas 10 e 11 | informarDadosCartao, finalizarAssinatura |
+| [Cenário 6 - Realizar Pagamento e Confirmar Assinatura](Cen%C3%A1rio-6-%E2%80%90-Realizar-Pagamento-e-Confirmar-Assinatura) | Telas 10 e 11 | informarDadosCartao, finalizarAssinatura, cancelar |
 | [Diagrama de Classes de Projeto Consolidado](Diagrama-de-Classes-de-Projeto-Consolidado) | Todas | - |
 
-Cada página de cenário tem: os estímulos gerados pelo ator, o diagrama de sequência, o diagrama de classes de projeto e uma tabela com os métodos de cada classe.
+Cada página de cenário tem: as telas do protótipo, os estímulos gerados pelo ator, o diagrama de sequência, o diagrama de classes de projeto, uma tabela com os métodos de cada classe e, quando houver, os fluxos alternativos tratados.
+
+### Fluxos alternativos do caso de uso
+
+| Fluxo alternativo | Onde é tratado | Fragmento UML |
+|---|---|---|
+| FA1 - Código de confirmação inválido (limite de 3 tentativas) | [Cenário 1](Cen%C3%A1rio-1-%E2%80%90-Identificar-Assinante) | `alt` aninhado |
+| FA2 - Quantidade de refeições incompatível com o plano | [Cenário 4](Cen%C3%A1rio-4-%E2%80%90-Montar-Refei%C3%A7%C3%B5es-e-Revisar-Pedido) | `alt` |
+| FA3 - Pagamento não autorizado | [Cenário 6](Cen%C3%A1rio-6-%E2%80%90-Realizar-Pagamento-e-Confirmar-Assinatura) | `alt` + `opt` |
+
+### Ciclo de status
+
+A assinatura começa como `PENDENTE` (Cenário 2), passa para `AGUARDANDO_PAGAMENTO` depois que o endereço é armazenado (Cenário 5) e para `ATIVA` quando o pagamento é autorizado; nesse momento o pedido passa para `APROVADO` (Cenário 6). Se o pagamento não for autorizado, a assinatura continua em `AGUARDANDO_PAGAMENTO`; se o assinante desistir, ela é `CANCELADA`.
 
 ## 3. Classes de projeto novas
 
@@ -36,7 +48,7 @@ Além das classes de domínio, os diagramas de sequência geraram as seguintes c
 | Serviços e processadores | `ServicoSMS`, `ServicoConsultaCEP`, `ProcessadorPagamento`, `GeradorProtocolo` | Enviam o código por SMS, preenchem o endereço pelo CEP, processam o pagamento e geram o número do protocolo |
 | Sistema externo | `OperadoraCartao` | Autoriza o pagamento no cartão de crédito |
 
-As 14 classes de domínio (`Assinante`, `CodigoConfirmacao`, `Plano`, `Assinatura`, `PreferenciaAlimentar`, `Cardapio`, `PratoPrincipal`, `Acompanhamento`, `Sobremesa`, `Pedido`, `EnderecoEntrega`, `Pagamento`, `CartaoCredito`, `Protocolo`) aparecem com o estereótipo «entidade» e recebem os métodos que surgiram nos diagramas de sequência.
+As classes de domínio seguem a versão revisada do [Diagrama de Classes de Domínio](N1-%E2%80%90-Entrega-2-%E2%80%90-Diagrama-de-Classes-de-Dom%C3%ADnio) (`Assinante`, `CodigoConfirmacao`, `Plano`, `Assinatura`, `PreferenciaAlimentar`, `Cardapio`, `ItemCardapio` com `PratoPrincipal`, `Acompanhamento` e `Sobremesa`, `Pedido`, `ItemPedido`, `EnderecoEntrega`, `Pagamento`, `CartaoCredito`, `Protocolo`). Elas aparecem com o estereótipo «entidade» e recebem os métodos que surgiram nos diagramas de sequência. Os status usam as enumerações `StatusAssinatura`, `StatusPedido` e `StatusPagamento`.
 
 ## 4. Notação utilizada
 
@@ -46,7 +58,7 @@ As 14 classes de domínio (`Assinante`, `CodigoConfirmacao`, `Plano`, `Assinatur
 
 ## 5. Critérios usados na distribuição das responsabilidades
 
-Cada ação do assinante nas telas vira uma operação do `ControladorAssinatura`, que distribui o trabalho entre as coleções, os serviços e as entidades. Usamos os padrões GRASP **Controlador**, **Criador** (por exemplo, `Assinatura` cria `Pedido`, `Pedido` cria `EnderecoEntrega` e `Pagamento`, `Assinatura` cria `Protocolo`) e **Especialista na Informação** (por exemplo, `Pedido.calcularValorTotal()` e `CodigoConfirmacao.verificar()`). Todo método que aparece em uma mensagem do diagrama de sequência foi colocado na classe que recebe essa mensagem, e as associações do diagrama de classes de projeto existem porque um objeto precisa enviar mensagens para o outro.
+Cada ação do assinante nas telas vira uma operação do `ControladorAssinatura`, que distribui o trabalho entre as coleções, os serviços e as entidades. As telas só recebem as ações e mostram os resultados, sem regras de negócio. Usamos os padrões GRASP **Controlador**, **Criador** (por exemplo, `Assinatura` cria `Pedido`, `Pagamento` e `Protocolo`; `Pedido` cria `ItemPedido`; o controlador cria `EnderecoEntrega` e `CartaoCredito` com os dados digitados) e **Especialista na Informação** (por exemplo, `Pedido.calcularValorTotal()`, `Pedido.cabeNoPlano()` e `CodigoConfirmacao.tentativasEsgotadas()`). Todo método que aparece em uma mensagem do diagrama de sequência foi colocado na classe que recebe essa mensagem, e as associações do diagrama de classes de projeto existem porque um objeto precisa enviar mensagens para o outro.
 
 ## 6. Distribuição de Responsabilidades
 
