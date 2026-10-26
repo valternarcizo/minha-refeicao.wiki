@@ -1,15 +1,22 @@
 # Cenário 2 - Selecionar Plano
 
 **Caso de uso:** Assinar Plano de Refeições  
+**Passos do caso de uso:** 5 e 6 do fluxo principal  
 **Telas do protótipo:** Tela 3 - Seleção do Plano
 
-## 1. Estímulos do ator (Assinante)
+## 1. Protótipo
 
-- `selecionarPlano(plano)`: o assinante escolhe o plano Semanal, Quinzenal ou Mensal.
+| Tela 3 - Seleção do Plano |
+|---|
+| ![Tela 3](https://raw.githubusercontent.com/valternarcizo/minha-refeicao/main/docs/prototipo/tela-03.jpg) |
 
-## 2. Diagrama de Sequência
+## 2. Estímulos do ator (Assinante)
 
-O controlador busca o `Plano` escolhido na `ColecaoPlanos` e cria a `Assinatura`, que liga o assinante ao plano (é a classe associativa do modelo de domínio). A própria assinatura define o dia de entrega a partir da frequência do plano. Por fim, o controlador busca as preferências alimentares para a Tela 4.
+- `selecionarPlano(plano)`: o assinante escolhe o plano Semanal, Quinzenal ou Mensal e confirma.
+
+## 3. Diagrama de Sequência
+
+O controlador busca o `Plano` escolhido na `ColecaoPlanos` e cria a `Assinatura`, que liga o assinante ao plano (é a classe associativa do modelo de domínio) e começa com o status `PENDENTE`. A própria assinatura define o dia de entrega a partir da frequência do plano. Por fim, o controlador busca as preferências alimentares para a Tela 4.
 
 ```mermaid
 sequenceDiagram
@@ -26,6 +33,7 @@ sequenceDiagram
     T->>+C: selecionarPlano(planoId: int): void
     C->>CP: buscarPorId(planoId: int): Plano
     C->>S: «cria» Assinatura(assinante: Assinante, plano: Plano)
+    Note over S: status = PENDENTE
     S->>P: getFrequenciaEntrega(): String
     S->>S: definirDiaSemanaEntrega(frequencia: String): void
     C->>CPA: listarTodas(): PreferenciaAlimentar[]
@@ -33,7 +41,7 @@ sequenceDiagram
     T-->>A: exibe Tela 4 - Suas preferências
 ```
 
-## 3. Diagrama de Classes de Projeto
+## 4. Diagrama de Classes de Projeto
 
 ```mermaid
 classDiagram
@@ -71,9 +79,16 @@ classDiagram
         -diaSemanaEntrega: String
         -dataPrimeiraEntrega: Date
         -renovacaoAutomatica: Boolean
-        -status: String
+        -status: StatusAssinatura
         +Assinatura(assinante: Assinante, plano: Plano)
         -definirDiaSemanaEntrega(frequencia: String) void
+    }
+    class StatusAssinatura {
+        <<enumeration>>
+        PENDENTE
+        AGUARDANDO_PAGAMENTO
+        ATIVA
+        CANCELADA
     }
     class Assinante {
         <<entidade>>
@@ -94,10 +109,11 @@ classDiagram
     ColecaoPreferencias "1" o-- "0..*" PreferenciaAlimentar : armazena
     Assinatura "0..*" --> "1" Assinante : assinante
     Assinatura "0..*" --> "1" Plano : plano
+    Assinatura ..> StatusAssinatura : usa
     TelaPlanos ..> PreferenciaAlimentar : exibe
 ```
 
-## 4. Métodos identificados no diagrama de sequência
+## 5. Métodos identificados no diagrama de sequência
 
 | Classe | Métodos |
 |---|---|
