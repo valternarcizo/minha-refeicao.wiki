@@ -72,4 +72,4 @@ A entrega foi feita em conjunto, com a mesma participação dos dois integrantes
 
 ---
 
-⬅️ Entrega anterior: [N1 - Entrega 2 - Diagrama de Classes de Domínio](N1-%E2%80%90-Entrega-2-%E2%80%90-Diagrama-de-Classes-de-Dom%C3%ADnio) · 🏠 [Início](Home)
+⬅️ Entrega anterior: [N1 - Entrega 2 - Diagrama de Classes de Domínio](N1-%E2%80%90-Entrega-2-%E2%80%90-Diagrama-de-Classes-de-Dom%C3%ADnio) · 🏠 [Início](Home) · ➡️ Próxima entrega: [N2 - Entrega 4 - Implementação do Cenário do Caso de Uso](N2-%E2%80%90-Entrega-4-%E2%80%90-Implementa%C3%A7%C3%A3o-do-Cen%C3%A1rio-do-Caso-de-Uso)
