@@ -21,7 +21,7 @@ A **Minha Refeição** é uma plataforma de assinatura de refeições (marmitas)
 | N1 | [Entrega 1 - Protótipo e Lista de Classes](N1-%E2%80%90-Entrega-1-%E2%80%90-Prot%C3%B3tipo-e-Lista-de-Classes-Candidatas) | Storyboard, protótipo das 11 telas, lista de classes candidatas e vídeo | ✅ Entregue |
 | N1 | [Entrega 2 - Diagrama de Classes de Domínio](N1-%E2%80%90-Entrega-2-%E2%80%90-Diagrama-de-Classes-de-Dom%C3%ADnio) | Diagrama de domínio, atributos, associações e multiplicidades | ✅ Entregue |
 | N2 | [Entrega 3 - Diagramas de Sequência e de Classes de Projeto](N2-%E2%80%90-Entrega-3-%E2%80%90-Diagrama-de-Sequ%C3%AAncia-e-Diagrama-de-Classes-de-Projeto) | 6 cenários com diagrama de sequência e de classes de projeto, mais o diagrama consolidado | ✅ Entregue |
-| N2 | [Entrega 4 - Implementação do Cenário do Caso de Uso](N2-%E2%80%90-Entrega-4-%E2%80%90-Implementa%C3%A7%C3%A3o-do-Cen%C3%A1rio-do-Caso-de-Uso) | Código Java (fronteira, controle e entidade), persistência em CSV, README de execução e vídeo | ✅ Implementado (vídeo a publicar) |
+| N2 | [Entrega 4 - Implementação do Cenário do Caso de Uso](N2-%E2%80%90-Entrega-4-%E2%80%90-Implementa%C3%A7%C3%A3o-do-Cen%C3%A1rio-do-Caso-de-Uso) | Código Java (fronteira, controle e entidade), persistência em CSV, README de execução e vídeo | ✅ Entregue |
 
 ## Cenários da N2
 
@@ -39,6 +39,7 @@ A **Minha Refeição** é uma plataforma de assinatura de refeições (marmitas)
 - 🧩 [Diagrama de Classes de Domínio (draw.io)](https://github.com/valternarcizo/minha-refeicao/blob/main/docs/DiagramaDominio-v2.drawio)
 - 💻 [Código-fonte Java da Entrega 4](https://github.com/valternarcizo/minha-refeicao/tree/main/src/main/java/br/mackenzie/minharefeicao) · [README com instruções de execução](https://github.com/valternarcizo/minha-refeicao#como-executar)
 - 🎥 [Vídeo da Entrega 1](https://youtu.be/P-9DP-OpjdQ)
+- 🎥 [Vídeo da Entrega 4](https://youtu.be/RAAgM18z8Sc)
 
 ## Outras atividades da disciplina
 
