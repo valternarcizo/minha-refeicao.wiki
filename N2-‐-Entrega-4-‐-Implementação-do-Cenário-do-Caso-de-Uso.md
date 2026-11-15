@@ -10,7 +10,7 @@
 
 ## 1. Vídeo
 
-🎥 **Vídeo da Entrega 4:** _link a ser adicionado_
+🎥 **[Assistir ao vídeo da Entrega 4](https://youtu.be/RAAgM18z8Sc)**
 
 No vídeo mostramos o código-fonte ao lado dos diagramas de sequência e de classes de projeto, explicando como cada mensagem virou um método, e executamos o sistema no fluxo principal e nos fluxos alternativos FA1, FA2 e FA3.
 
